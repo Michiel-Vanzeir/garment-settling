@@ -8,6 +8,6 @@ safetensors==0.8.0
 numpy==1.26.4
 scipy==1.17.1
 opencv-python-headless==4.11.0.86
-pillow==12.3.0
+pillow==13.0.0
 einops==0.7.0
 tqdm==4.64.1
