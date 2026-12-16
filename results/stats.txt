@@ -1,0 +1,93 @@
+Trajectory AUC: mean (std) over the 48 pairs, paired Wilcoxon between models
+  pose
+    CatVTON 0.981 (0.021)   OOTDiffusion 0.988 (0.024)   IDM-VTON 0.983 (0.020)
+    CatVTON vs OOTDiffusion: mean difference -0.007, p = 0.0028
+    CatVTON vs IDM-VTON: mean difference -0.002, p = 0.72
+    OOTDiffusion vs IDM-VTON: mean difference +0.005, p = 0.0014
+  color
+    CatVTON 0.749 (0.078)   OOTDiffusion 0.826 (0.058)   IDM-VTON 0.751 (0.068)
+    CatVTON vs OOTDiffusion: mean difference -0.076, p = 1.4e-11
+    CatVTON vs IDM-VTON: mean difference -0.001, p = 0.92
+    OOTDiffusion vs IDM-VTON: mean difference +0.075, p = 1.7e-11
+  structure
+    CatVTON 0.894 (0.054)   OOTDiffusion 0.930 (0.029)   IDM-VTON 0.883 (0.050)
+    CatVTON vs OOTDiffusion: mean difference -0.036, p = 1.6e-06
+    CatVTON vs IDM-VTON: mean difference +0.012, p = 0.0099
+    OOTDiffusion vs IDM-VTON: mean difference +0.048, p = 9e-12
+  texture
+    CatVTON 0.743 (0.105)   OOTDiffusion 0.841 (0.078)   IDM-VTON 0.801 (0.087)
+    CatVTON vs OOTDiffusion: mean difference -0.098, p = 2.6e-06
+    CatVTON vs IDM-VTON: mean difference -0.059, p = 0.00027
+    OOTDiffusion vs IDM-VTON: mean difference +0.040, p = 3.2e-05
+  pattern
+    CatVTON 0.849 (0.061)   OOTDiffusion 0.907 (0.047)   IDM-VTON 0.868 (0.057)
+    CatVTON vs OOTDiffusion: mean difference -0.058, p = 1.1e-07
+    CatVTON vs IDM-VTON: mean difference -0.019, p = 0.018
+    OOTDiffusion vs IDM-VTON: mean difference +0.039, p = 1.7e-09
+  stability
+    CatVTON 0.949 (0.029)   OOTDiffusion 0.976 (0.013)   IDM-VTON 0.935 (0.029)
+    CatVTON vs OOTDiffusion: mean difference -0.026, p = 7.1e-15
+    CatVTON vs IDM-VTON: mean difference +0.014, p = 2.1e-09
+    OOTDiffusion vs IDM-VTON: mean difference +0.040, p = 7.1e-15
+
+Settling step: first step from which the score stays >= 0.9
+  pose
+    CatVTON 4.958 (9.167)   OOTDiffusion 2.771 (7.317)   IDM-VTON 5.125 (9.642)
+    CatVTON vs OOTDiffusion: mean difference +2.188, p = 0.1
+    CatVTON vs IDM-VTON: mean difference -0.167, p = 0.75
+    OOTDiffusion vs IDM-VTON: mean difference -2.354, p = 0.00097
+  color
+    CatVTON 33.688 (6.113)   OOTDiffusion 26.833 (6.138)   IDM-VTON 32.667 (5.628)
+    CatVTON vs OOTDiffusion: mean difference +6.854, p = 3.3e-08
+    CatVTON vs IDM-VTON: mean difference +1.021, p = 0.041
+    OOTDiffusion vs IDM-VTON: mean difference -5.833, p = 2.8e-08
+  structure
+    CatVTON 19.271 (10.357)   OOTDiffusion 13.188 (7.391)   IDM-VTON 20.167 (9.497)
+    CatVTON vs OOTDiffusion: mean difference +6.083, p = 0.00014
+    CatVTON vs IDM-VTON: mean difference -0.896, p = 0.99
+    OOTDiffusion vs IDM-VTON: mean difference -6.979, p = 6.6e-07
+  texture
+    CatVTON 32.625 (7.448)   OOTDiffusion 25.271 (10.962)   IDM-VTON 25.500 (8.590)
+    CatVTON vs OOTDiffusion: mean difference +7.354, p = 0.00014
+    CatVTON vs IDM-VTON: mean difference +7.125, p = 3.3e-06
+    OOTDiffusion vs IDM-VTON: mean difference -0.229, p = 0.95
+  pattern
+    CatVTON 25.521 (9.165)   OOTDiffusion 17.188 (9.341)   IDM-VTON 22.229 (7.902)
+    CatVTON vs OOTDiffusion: mean difference +8.333, p = 1.8e-05
+    CatVTON vs IDM-VTON: mean difference +3.292, p = 0.0043
+    OOTDiffusion vs IDM-VTON: mean difference -5.042, p = 9.7e-05
+  stability
+    CatVTON 10.542 (14.924)   OOTDiffusion 2.938 (6.086)   IDM-VTON 12.688 (12.777)
+    CatVTON vs OOTDiffusion: mean difference +7.604, p = 5e-05
+    CatVTON vs IDM-VTON: mean difference -2.146, p = 0.089
+    OOTDiffusion vs IDM-VTON: mean difference -9.750, p = 2.3e-09
+
+AUC per category: mean over the six pairs, Kruskal-Wallis over the eight categories
+  color     CatVTON       p = 0.022   solid 0.763  lettering 0.825  graphic 0.795  stripe 0.703  floral 0.712  dot 0.695  check 0.741  structural 0.761
+  color     OOTDiffusion  p = 0.064   solid 0.810  lettering 0.875  graphic 0.857  stripe 0.818  floral 0.785  dot 0.811  check 0.825  structural 0.823
+  color     IDM-VTON      p = 0.13   solid 0.771  lettering 0.807  graphic 0.780  stripe 0.738  floral 0.694  dot 0.726  check 0.733  structural 0.759
+  structure CatVTON       p = 0.0012   solid 0.941  lettering 0.929  graphic 0.910  stripe 0.861  floral 0.864  dot 0.859  check 0.856  structural 0.934
+  structure OOTDiffusion  p = 0.004   solid 0.937  lettering 0.955  graphic 0.952  stripe 0.930  floral 0.906  dot 0.911  check 0.915  structural 0.935
+  structure IDM-VTON      p = 3.8e-05   solid 0.928  lettering 0.930  graphic 0.907  stripe 0.872  floral 0.822  dot 0.840  check 0.849  structural 0.913
+  texture   CatVTON       p = 0.011   solid 0.794  lettering 0.842  graphic 0.781  stripe 0.606  floral 0.694  dot 0.697  check 0.752  structural 0.775
+  texture   OOTDiffusion  p = 0.026   solid 0.827  lettering 0.882  graphic 0.828  stripe 0.909  floral 0.762  dot 0.831  check 0.859  structural 0.829
+  texture   IDM-VTON      p = 0.013   solid 0.852  lettering 0.859  graphic 0.818  stripe 0.828  floral 0.679  dot 0.740  check 0.808  structural 0.824
+  pattern   CatVTON       p = 0.0022   solid 0.886  lettering 0.906  graphic 0.873  stripe 0.789  floral 0.808  dot 0.803  check 0.841  structural 0.888
+  pattern   OOTDiffusion  p = 0.0098   solid 0.900  lettering 0.940  graphic 0.908  stripe 0.927  floral 0.860  dot 0.896  check 0.903  structural 0.920
+  pattern   IDM-VTON      p = 0.0044   solid 0.887  lettering 0.918  graphic 0.876  stripe 0.883  floral 0.789  dot 0.821  check 0.872  structural 0.897
+
+Band indices: difference between the AUC of two progress curves
+  coarse-to-fine
+    CatVTON: median +0.457, positive in 48 of 48 pairs, p = 7.1e-15 against zero
+    OOTDiffusion: median +0.297, positive in 48 of 48 pairs, p = 7.1e-15 against zero
+    IDM-VTON: median +0.425, positive in 48 of 48 pairs, p = 7.1e-15 against zero
+    CatVTON vs OOTDiffusion: p = 2.2e-10
+    CatVTON vs IDM-VTON: p = 0.065
+    OOTDiffusion vs IDM-VTON: p = 3.5e-09
+  luminance-before-chroma
+    CatVTON: median -0.088, positive in 10 of 48 pairs, p = 1.9e-05 against zero
+    OOTDiffusion: median +0.018, positive in 29 of 48 pairs, p = 0.59 against zero
+    IDM-VTON: median +0.032, positive in 28 of 48 pairs, p = 0.22 against zero
+    CatVTON vs OOTDiffusion: p = 0.00035
+    CatVTON vs IDM-VTON: p = 4.2e-05
+    OOTDiffusion vs IDM-VTON: p = 0.56

@@ -1,0 +1,31 @@
+Share of the scored region that the model repaints / share of its repainted region outside the scored one
+  CatVTON       0.793 (min 0.559)   0.048
+  OOTDiffusion  0.875 (min 0.712)   0.031
+  IDM-VTON      1.000 (min 1.000)   0.000
+
+Trajectory AUC on the pixels that all three models repaint
+  color
+    CatVTON 0.695 (0.098)   OOTDiffusion 0.800 (0.069)   IDM-VTON 0.723 (0.084)
+    CatVTON vs OOTDiffusion: mean difference -0.105, p = 1.4e-13
+    CatVTON vs IDM-VTON: mean difference -0.028, p = 0.00052
+    OOTDiffusion vs IDM-VTON: mean difference +0.077, p = 3.8e-12
+  structure
+    CatVTON 0.869 (0.066)   OOTDiffusion 0.915 (0.037)   IDM-VTON 0.865 (0.065)
+    CatVTON vs OOTDiffusion: mean difference -0.045, p = 5.4e-07
+    CatVTON vs IDM-VTON: mean difference +0.004, p = 0.7
+    OOTDiffusion vs IDM-VTON: mean difference +0.050, p = 2.2e-12
+  texture
+    CatVTON 0.737 (0.106)   OOTDiffusion 0.856 (0.068)   IDM-VTON 0.812 (0.088)
+    CatVTON vs OOTDiffusion: mean difference -0.119, p = 5.8e-09
+    CatVTON vs IDM-VTON: mean difference -0.075, p = 1e-05
+    OOTDiffusion vs IDM-VTON: mean difference +0.045, p = 4e-06
+  pattern
+    CatVTON 0.838 (0.064)   OOTDiffusion 0.904 (0.042)   IDM-VTON 0.866 (0.062)
+    CatVTON vs OOTDiffusion: mean difference -0.065, p = 2e-10
+    CatVTON vs IDM-VTON: mean difference -0.028, p = 0.0019
+    OOTDiffusion vs IDM-VTON: mean difference +0.037, p = 7.1e-11
+  stability
+    CatVTON 0.938 (0.039)   OOTDiffusion 0.969 (0.017)   IDM-VTON 0.927 (0.036)
+    CatVTON vs OOTDiffusion: mean difference -0.031, p = 7.1e-15
+    CatVTON vs IDM-VTON: mean difference +0.011, p = 1.4e-05
+    OOTDiffusion vs IDM-VTON: mean difference +0.042, p = 7.1e-15
