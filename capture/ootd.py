@@ -17,7 +17,8 @@ import torch
 from PIL import Image
 from tqdm import tqdm
 
-from common import DATA, ETA, ROOT, SEED, STEPS, decode, make_run_dir, parse_args, save_config, save_step, to_pil
+from common import (DATA, ETA, ROOT, SEED, STEPS, decode, make_run_dir, parse_args, save_config, save_step,
+                    to_pil, x0_estimate)
 
 OOTD = ROOT / "repos" / "OOTDiffusion"
 sys.path.insert(0, str(OOTD))
@@ -118,7 +119,8 @@ def run(pipe, image_encoder, processor, cloth, masked_person, mask, person, out_
         noise_pred = noise_text + GUIDANCE * (noise_image - noise_text)
 
         step = scheduler.step(noise_pred, t, latents, **step_kwargs)
-        save_step(out_dir, i, vae, latents, step.pred_original_sample, DTYPE)
+        x0 = x0_estimate(scheduler, step, noise_pred, t, latents, first=i == 0)
+        save_step(out_dir, i, vae, latents, x0, DTYPE)
         latents = step.prev_sample
 
         # outside the mask the latent is set back to the original image, noised to the level of the next step

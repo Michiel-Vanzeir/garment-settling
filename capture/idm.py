@@ -17,7 +17,8 @@ from PIL import Image
 from torchvision import transforms
 from tqdm import tqdm
 
-from common import DATA, ETA, ROOT, SEED, STEPS, decode, make_run_dir, parse_args, save_config, save_step, to_pil
+from common import (DATA, ETA, ROOT, SEED, STEPS, decode, make_run_dir, parse_args, save_config, save_step,
+                    to_pil, x0_estimate)
 
 IDM = ROOT / "repos" / "IDM-VTON"
 sys.path.insert(0, str(IDM))
@@ -54,6 +55,7 @@ class CaptureStep:
     """Stands in for scheduler.step and saves z_t and the estimate of x0 of every step."""
 
     def __init__(self, scheduler, vae, out_dir):
+        self.scheduler = scheduler
         self.step = scheduler.step
         self.vae = vae
         self.out_dir = out_dir
@@ -65,9 +67,11 @@ class CaptureStep:
                  generator=None, variance_noise=None, return_dict=True):
         out = self.step(model_output, timestep, sample, eta=eta, use_clipped_model_output=use_clipped_model_output,
                         generator=generator, variance_noise=variance_noise, return_dict=True)
+        i = len(self.timesteps)
+        x0 = x0_estimate(self.scheduler, out, model_output, timestep, sample, first=i == 0)
         # the VAE stays in fp32: the early estimates are far outside the range it is fp16-safe for
         with torch.autocast("cuda", enabled=False):
-            save_step(self.out_dir, len(self.timesteps), self.vae, sample, out.pred_original_sample, torch.float32)
+            save_step(self.out_dir, i, self.vae, sample, x0, torch.float32)
         self.timesteps.append(int(timestep))
         self.latents = out.prev_sample
         self.progress.update()

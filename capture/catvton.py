@@ -11,7 +11,8 @@ import torch
 from PIL import Image
 from tqdm import tqdm
 
-from common import DATA, ETA, ROOT, SEED, STEPS, decode, make_run_dir, parse_args, save_config, save_step, to_pil
+from common import (DATA, ETA, ROOT, SEED, STEPS, decode, make_run_dir, parse_args, save_config, save_step,
+                    to_pil, x0_estimate)
 
 sys.path.insert(0, str(ROOT / "repos" / "CatVTON"))
 from diffusers.utils.torch_utils import randn_tensor
@@ -67,7 +68,8 @@ def run(pipeline, person, cloth, mask, out_dir):
         noise_pred = noise_uncond + GUIDANCE * (noise_cond - noise_uncond)
 
         step = scheduler.step(noise_pred, t, latents, **step_kwargs)
-        save_step(out_dir, i, vae, person_half(latents), person_half(step.pred_original_sample), dtype)
+        x0 = x0_estimate(scheduler, step, noise_pred, t, latents, first=i == 0)
+        save_step(out_dir, i, vae, person_half(latents), person_half(x0), dtype)
         latents = step.prev_sample
         timesteps.append(int(t))
 

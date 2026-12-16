@@ -46,6 +46,21 @@ def to_pil(images):
     return [Image.fromarray(a) for a in arr]
 
 
+def x0_estimate(scheduler, step, noise_pred, t, latents, first):
+    """The scheduler's estimate of x0. At the first step it is compared with
+    x0 = (z_t - sqrt(1 - a_t) eps) / sqrt(a_t) and the formula is used if the two
+    differ by more than 0.01. That happens for the two models that run in half
+    precision (CatVTON by up to 0.42, OOTDiffusion 0.03), not for IDM-VTON."""
+    x0 = step.pred_original_sample
+    if not first:
+        return x0
+    alpha = scheduler.alphas_cumprod.to(latents.device)[t]
+    formula = (latents - (1 - alpha).sqrt() * noise_pred) / alpha.sqrt()
+    diff = (formula.float() - x0.float()).abs().max().item()
+    print(f"step 0: formula and scheduler differ by at most {diff:.6f}")
+    return x0 if diff <= 1e-2 else formula
+
+
 def save_step(out_dir, i, vae, z_t, x0, dtype):
     """Decode the noisy latent and the estimate of x0 of step i and save both."""
     zt_img, x0_img = to_pil(decode(vae, torch.cat([z_t, x0], dim=0), dtype))
