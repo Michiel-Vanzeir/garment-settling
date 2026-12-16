@@ -1,0 +1,14 @@
+# IDM-VTON, the versions of its environment.yaml. huggingface-hub has to stay
+# below 0.26 for this diffusers.
+diffusers==0.25.0
+transformers==4.36.2
+accelerate==0.25.0
+huggingface-hub==0.20.3
+tokenizers==0.15.2
+safetensors==0.8.0
+numpy==1.26.4
+scipy==1.11.4
+opencv-python-headless==4.11.0.86
+pillow==10.4.0
+einops==0.7.0
+tqdm==4.66.1

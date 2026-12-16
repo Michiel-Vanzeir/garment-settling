@@ -1,0 +1,22 @@
+# One capture run. Submitted through the DAG that submit.sh writes.
+universe   = vanilla
+executable = run_job.sh
+arguments  = $(model) $(pair) $(person) $(cloth)
+should_transfer_files = NO
+
+request_gpus   = 1
+request_cpus   = 4
+request_memory = $(mem)
+request_disk   = 10GB
++RequestWalltime = 14400
+
+# GPU memory under both ClassAd spellings, the one a node does not advertise drops out.
+# BadHosts: nodes that advertise a GPU but where torch finds none.
+BadHosts = psi-test2.esat.kuleuven.be
+requirements = ((TARGET.CUDAGlobalMemoryMb >= $(gpumem)) || (TARGET.GPUs_GlobalMemoryMb >= $(gpumem))) \
+               && !stringListMember(TARGET.Machine, "$(BadHosts)")
+
+output = logs/$(model)_$(pair).out
+error  = logs/$(model)_$(pair).err
+log    = logs/$(model)_$(pair).log
+queue
