@@ -1,0 +1,12 @@
+__pycache__/
+/data/
+/outputs/
+/repos/
+/figures/
+/.venv*/
+/.hf_cache/
+/.uv_cache/
+/.uv_python/
+/.tools/
+/cluster/logs/
+/cluster/trajectories.dag*
