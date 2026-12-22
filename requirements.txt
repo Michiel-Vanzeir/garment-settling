@@ -2,5 +2,5 @@
 numpy==2.2.6
 scipy==1.15.3
 scikit-image==0.24.0
-pillow==12.3.0
+pillow==13.0.0
 matplotlib==3.9.1
